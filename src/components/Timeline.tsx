@@ -13,7 +13,7 @@ export function Timeline() {
         <SectionHeading
           index="03 — Experience"
           id="experience-heading"
-          title="Three chapters."
+          title="Four chapters."
           lede="The detail lives in the case studies. This is the arc."
         />
         <div className="mt-12 divide-y divide-edge border-y border-edge">

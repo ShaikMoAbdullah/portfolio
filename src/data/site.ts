@@ -269,7 +269,7 @@ export const experiences: Role[] = [
     company: "ZopSmart",
     url: "https://zopsmart.com",
     role: "Software Engineer",
-    period: "Aug 2021 – Aug 2024",
+    period: "Feb 2022 – Aug 2024",
     location: "Bengaluru",
     summary:
       "Grocery, HR, and consumer SaaS. Shipped from the backlog through launch, with the CTO and stakeholders.",
@@ -277,6 +277,18 @@ export const experiences: Role[] = [
       "Kroger, US grocery e-commerce: homepage and category-discovery flows on the 2nd-largest US grocery e-commerce SaaS. Click-through rose 3× and product sales rose 12%.",
       "EazyUpdates, task-management SaaS: leave and payroll tracking for HR, plus GitHub and Google Calendar integrations. About half of the product build.",
       "Smrize, productivity SaaS: mobile-first book summaries with audio. Traffic rose 20%, with 24-minute average daily sessions.",
+    ],
+  },
+  {
+    company: "MountBlue Technologies",
+    url: "https://mountblue.io",
+    role: "Software Engineer",
+    period: "Aug 2021 – Feb 2022",
+    location: "Bengaluru",
+    summary:
+      "Two-sided property marketplace. Landlords list properties, and tenants browse and enquire.",
+    highlights: [
+      "Shipped the e-property listing marketplace with a responsive, accessible UI and unit and integration test coverage.",
     ],
   },
 ];
