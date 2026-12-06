@@ -10,10 +10,10 @@ export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
-            Task
+            Item
           </p>
           <p className="mt-1 text-base font-medium text-foreground">
-            Marathi crop-disease audio · 40 sec
+            Speech sample · 40 sec
           </p>
         </div>
         <span
@@ -23,7 +23,7 @@ export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
               : "bg-surface-2 text-foreground ring-1 ring-edge"
           }`}
         >
-          {live ? "Live" : "Preview"}
+          {live ? "Live" : "Staging"}
         </span>
       </div>
 
@@ -38,7 +38,7 @@ export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
               : "text-muted ring-1 ring-edge hover:text-foreground"
           }`}
         >
-          Preview · payouts off
+          Staging · payouts off
         </button>
         <button
           type="button"
@@ -57,7 +57,7 @@ export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
       <p className="mt-4 max-w-prose text-sm leading-relaxed text-muted">
         {live
           ? "Operations approved it. Workers are paid for accepted work."
-          : "Workers can try the task. Nothing is paid until operations approves it."}
+          : "Reviewers can check it. Nothing is paid until operations approves it."}
       </p>
 
       {!compact && (
@@ -67,7 +67,7 @@ export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
               Before
             </dt>
             <dd className="mt-1.5 text-sm leading-relaxed text-muted">
-              A test run could pay workers, and issues showed up after the task was already live.
+              A test run could pay workers, and issues showed up after the item was already live.
             </dd>
           </div>
           <div>
@@ -75,7 +75,7 @@ export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
               After
             </dt>
             <dd className="mt-1.5 text-sm leading-relaxed text-foreground">
-              Issues fell by close to 90%. A data operation takes more than 50% less time.
+              Pre-launch issues fell by close to 90%. A review operation takes more than 50% less time.
             </dd>
           </div>
         </dl>

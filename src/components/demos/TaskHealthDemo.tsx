@@ -6,12 +6,12 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const checks = [
   ["Assignments", "Opens the assignment screen"],
-  ["Microtasks", "Opens microtask setup"],
-  ["Completion policy", "Opens the policy"],
-  ["Upstream tasks", "Opens dependencies"],
-  ["Avatar linking", "Opens the avatar link"],
-  ["Rejected work", "Opens the review queue"],
-  ["Boxes", "Opens box setup"],
+  ["Required steps", "Opens step setup"],
+  ["Completion rules", "Opens the rules"],
+  ["Dependencies", "Opens dependencies"],
+  ["Linked accounts", "Opens account links"],
+  ["Rejected items", "Opens the review queue"],
+  ["Configuration", "Opens settings"],
 ] as const;
 
 export function TaskHealthDemo() {
@@ -43,10 +43,10 @@ export function TaskHealthDemo() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
-            Task Health
+            Health checks
           </p>
           <p className="mt-1 text-sm text-muted">
-            Seven checks. Each one opens the screen that fixes the blocker.
+            Seven checks. Each one opens the screen that fixes the problem.
           </p>
         </div>
         <button

@@ -17,11 +17,11 @@ export function Hero() {
             id="hero-heading"
             className="mt-4 font-serif text-5xl leading-[1.02] tracking-tight text-foreground sm:text-6xl md:text-7xl"
           >
-            I take a partner&apos;s problem and <em className="italic">ship the product.</em>
+            I spec the problem, then <em className="italic">ship the system.</em>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            5+ years from client scoping through delivery, the last two on LLM
-            evaluation, training data, and AI tools with governments and frontier labs.
+            Full stack in TypeScript, React, Node.js, and PostgreSQL. 5+ years
+            taking B2B SaaS from the design through production.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

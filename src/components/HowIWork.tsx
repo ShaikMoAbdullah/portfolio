@@ -28,8 +28,8 @@ export function HowIWork() {
         <SectionHeading
           index="02 — Approach"
           id="approach-heading"
-          title="Discover, scope, ship, measure."
-          lede="The same loop on a state program, a frontier-lab evaluation, and an internal tool."
+          title="Decide, ship, measure."
+          lede="Decisions end up in the code. The product is something operations can run without an engineer."
         />
         <div className="mt-12 grid gap-10 lg:grid-cols-[16rem_1fr] lg:gap-16">
           <div

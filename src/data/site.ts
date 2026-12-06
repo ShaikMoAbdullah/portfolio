@@ -1,19 +1,19 @@
 export const profile = {
   name: "Shaik Mohammad Abdullah",
-  role: "Product owner for AI applications",
+  role: "Senior Product Engineer · Full stack",
   email: "shaikmoabdullah@gmail.com",
   phoneDisplay: "+91 87480 57505",
   whatsapp: "https://wa.me/918748057505",
   linkedin: "https://linkedin.com/in/shaikmoabdullah",
   github: "https://github.com/shaikmoabdullah",
   x: "https://x.com/shaikmoabdullah",
-  resume: "/Shaik_Mohammad_Abdullah_Product_Resume_ScaleAI.pdf",
+  resume: "/Shaik_Mohammad_Abdullah_Resume.pdf",
 };
 
 export const heroMetrics = [
-  { target: 65, suffix: "M+", label: "Tasks deployed", context: "Platform by Karya" },
-  { target: 150, suffix: "K+", label: "Human evaluations", context: "Samiksha, Microsoft" },
-  { target: 2, prefix: "$", suffix: "M", label: "Wages paid out", context: "Project Apollo" },
+  { target: 100, suffix: "+", label: "API routes secured", context: "Role-based access, defined in code" },
+  { target: 90, prefix: "~", suffix: "%", label: "Fewer pre-launch issues", context: "Staged release and health checks" },
+  { target: 65, suffix: "M+", label: "Tasks on the platform", context: "Data-collection platform, 6 countries" },
 ] as const;
 
 export const partners = [
@@ -50,131 +50,108 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "platform-by-karya",
-    name: "Platform by Karya",
+    slug: "access-and-queries",
+    name: "Role-based access and plain-English queries",
     org: "Karya",
     featured: true,
-    metric: { value: "65M+", label: "Tasks deployed" },
+    metric: { value: "Seconds", label: "To provision access" },
     summary:
-      "One product for audio, NLP, egocentric, and LLM-evaluation programs across 70+ languages and 6 countries.",
+      "Permissions defined in code and managed from a screen, plus a query tool that lets non-engineers ask live questions in plain English.",
     problem:
-      "Partners needed one product to run audio, NLP, egocentric, and LLM-evaluation programs across languages and countries.",
+      "Access was granted by editing the database by hand, and non-engineers could not get live data without writing SQL.",
     context:
-      "I am the product owner for Platform by Karya. Client discovery, scoping, and delivery sit with me, alongside AI engineers, software engineers, and operations coordinators, from the partner problem through deployment.",
+      "Internal staff, external workers, and clients need different rights, and the data is sensitive. Every access change was a request to engineering.",
     did: [
-      "Owned the platform end to end. 30+ components so operations assemble a new program, including for low-bandwidth and low-literacy users, without a new build.",
-      "Co-designed data pipelines with Google, IISc, Microsoft, and Anthropic and deployed them on the platform.",
-      "Project Apollo: 100,000 hours across 22 languages, 60,000 workers, $2M in wages paid out.",
-      "Project Vaani with Google and IISc: 6,000 hours, 24K+ speakers, 30 districts.",
-      "Bi-weekly progress updates to partner leads and Karya leadership, including client talks in Maharashtra, Africa, and Indonesia.",
+      "Built role-based authorization for an API with 100+ routes: 4 global and 5 project roles, enforced in code, inactive users denied, and an admin role that cannot be reassigned.",
+      "Built the admin screen for granting roles (React, TypeScript), so provisioning takes seconds instead of hours.",
+      "Built a natural-language query tool over PostgreSQL: query input, results, saved history, and reusable templates.",
     ],
     decision:
-      "Build a shared set of 30+ components, including audio transcription, image annotation, and fill-in-the-blanks, so operations can assemble a new program instead of waiting on a new build.",
+      "Keep permissions in one place, in code, and give non-engineers a query interface instead of database access.",
     call:
-      "A shared component set is slower to shape than a one-off build, and it limits a partner to what the platform can express. That was the point: one product, many programs, six countries.",
-    result: "65M+ tasks, 70+ languages, and 6 countries.",
-    stack: ["Product", "AI data", "Partner scoping"],
-    liveUrl: "https://platform.karya.in",
+      "Fewer people can see everything, and non-engineers get live numbers without waiting on a request queue.",
+    result:
+      "Access provisioning went from hours to seconds. Non-engineers pull live data without engineering support.",
+    stack: ["TypeScript", "React", "Koa", "PostgreSQL"],
+    liveUrl: "https://karya.in",
+    demo: "query",
   },
   {
     slug: "task-preview",
-    name: "Task Preview",
+    name: "Staged release workflow",
     org: "Karya",
-    metric: { value: "~90%", label: "Fewer task issues" },
+    featured: true,
+    metric: { value: "~90%", label: "Fewer pre-launch issues" },
     summary:
-      "Tasks stay in Preview, payouts off, until operations approves them. A data operation takes more than 50% less time.",
+      "Items stay in staging, with payouts off, until an approval step passes. A review operation takes more than 50% less time.",
     problem:
-      "Tasks reached workers before operations had checked them, and a test run could pay workers.",
+      "Work reached workers before anyone had checked it, and a test run could trigger real payouts.",
     context:
-      "Operations and data were finding the same problems at different times. A coordinator needed a check that lived on the task, not in a chat thread with an engineer.",
+      "Operations and data teams found the same problems at different times, through chat threads with engineers. The check needed to live in the product.",
     did: [
-      "Owned Task Preview from the problem through launch.",
-      "Wrote the PRD with user stories, acceptance criteria, and non-goals.",
-      "Every task stays in Preview, payouts off, until operations approves it.",
-      "Task Health adds 7 automated checks. Each one opens the screen that fixes the blocker: assignments, microtasks, completion policy, upstream tasks, avatar linking, rejected work, and boxes.",
+      "Wrote the spec first: user stories, acceptance criteria, and non-goals.",
+      "Built a staging state. Items stay there, with payouts off, until an approval step passes. Promotion runs in one database transaction and rebuilds dependent records in order.",
+      "Added automated health checks: 7 rules, each opening the screen where the problem is fixed.",
     ],
     decision:
-      "Payouts stay off until an internal check and an operations approval. That rule was an acceptance criterion, not a setting someone could skip.",
+      "The payout hold is enforced in the database transaction, not in a setting someone can skip.",
     call:
-      "Workers see a new task later than they would have. The wait is the check. Task issues fell by close to 90%, and data and operations work from the same screen.",
+      "Work reaches users later. The wait is the check, and most issues are caught before launch.",
     result:
-      "Task issues fell by close to 90%, and a data operation takes more than 50% less time.",
-    stack: ["PRD", "TypeScript", "React", "PostgreSQL"],
+      "Pre-launch issues fell by close to 90%, and a review operation takes more than 50% less time.",
+    stack: ["TypeScript", "React", "PostgreSQL", "Jest"],
     demo: "preview",
   },
   {
-    slug: "llm-evaluation",
-    name: "LLM evaluation",
+    slug: "platform-by-karya",
+    name: "Data-collection platform",
+    org: "Karya",
+    metric: { value: "65M+", label: "Tasks on the platform" },
+    summary:
+      "A shared TypeScript component library, so a new data-collection program is configuration, not a new build. 70+ languages, 6 countries.",
+    problem:
+      "Each new data-collection program needed a new build, which made every partner request an engineering project.",
+    context:
+      "The platform serves operations teams and workers across six countries, including people on low-bandwidth phones and low-literacy users.",
+    did: [
+      "Built 30+ components (audio transcription, image annotation, fill-in-the-blanks, and others) in a shared TypeScript core used by the web portal and the Android app.",
+      "Programs are assembled from configuration, including interfaces for low-bandwidth and low-literacy users.",
+      "Shipped automated worker notifications with deep links, including feedback on rejected work, and persisted worker preferences and draft state.",
+      "Added a CI rule that requires staging before main, and set up the platform's documentation site.",
+    ],
+    decision:
+      "Build a shared component set, so operations assemble a new program without a new build.",
+    call:
+      "A shared component set takes longer to design, and it limits a program to what the components can express. That constraint is why one system runs in six countries.",
+    result: "65M+ tasks, 70+ languages, and 6 countries.",
+    stack: ["TypeScript", "React", "Node.js", "PostgreSQL"],
+    liveUrl: "https://platform.karya.in",
+  },
+  {
+    slug: "partner-programs",
+    name: "Research and government data programs",
     org: "Karya",
     metric: { value: "150K+", label: "Human evaluations" },
     summary:
-      "Rubrics and human review for public-service and frontier-lab models, then a read of the results with the partner.",
+      "Speech, language, and evaluation programs for research and government partners, all run on one platform.",
     problem:
-      "Public-service and frontier-lab models needed human evaluation of real queries, with a rubric the partner could iterate.",
+      "Partners needed large-scale speech collection and human evaluation of AI output across many languages.",
     context:
-      "A score with no argument behind it does not help a partner change the model or the data. The evaluation had to be something they could sit with.",
+      "Each program needed its own pipeline, rubric, or language set, then a deployment operations could run.",
     did: [
-      "Designed the evaluation rubric with the AI teams and ran human evaluation of model output on the platform.",
-      "Samiksha with Microsoft: 23,000+ real-world queries and 150,000+ human evaluations across public-service domains.",
-      "An Anthropic evaluation: 10,000 community queries, 30,000+ tasks, 7 languages. Scoped the tasks and reviewed results with the partner so the set could be iterated.",
+      "Co-designed and deployed data pipelines with Google, IISc, Microsoft, and Anthropic.",
+      "A 100,000-hour speech program across 22 languages, with 60,000 workers and $2M in wages paid out.",
+      "A 6,000-hour speech program with Google and IISc: 24K+ speakers across 30 districts.",
+      "A human evaluation of 23,000+ real-world queries for Microsoft, with 150,000+ human evaluations, and a 10,000-query evaluation for Anthropic.",
+      "Scoped language support with a state government, so farmers could use public apps in four languages.",
     ],
     decision:
-      "Design the rubric with the AI team, run the human review on the platform, and review the set with the partner before calling it done.",
+      "Run each program on the shared platform, and scope language support with the people who run it.",
     call:
-      "Human evaluation at this volume costs wages and calendar time. A rubric the partner can argue with is worth more than a one-shot score.",
-    result: "Evaluation sets the partners could iterate.",
-    stack: ["LLM evaluation", "Rubrics", "Human feedback"],
-  },
-  {
-    slug: "mahavistaar",
-    name: "MahaVISTAAR",
-    org: "Karya · Public sector",
-    metric: { value: "4", label: "Languages scoped" },
-    summary:
-      "Scoped agriculture data and language support with the Maharashtra government so farmers could use the apps.",
-    problem:
-      "Farmers who speak low-resource languages could not use Maharashtra government apps, and agriculture data collection needed local scoping.",
-    context:
-      "The apps already existed. The people they were for could not use them in the languages they speak. Collection of agriculture data had the same gap: it needed the officers and coordinators who actually run it.",
-    did: [
-      "Ran scoping with ministers, officers, and local coordinators on collecting agriculture data.",
-      "Scoped adding Marathi, Dehwali Bhili, Mavachi, and Pawari so those farmers could use the apps.",
-      "Also shipped language datasets for the Government of India and adolescent-health data with the Karnataka Health Promotion Trust.",
-    ],
-    decision:
-      "Scope language support with the people who run the program before treating it as a localization ticket.",
-    call:
-      "Local scoping takes longer than shipping a single official language. It is what makes the apps usable for farmers who speak Dehwali Bhili, Mavachi, and Pawari.",
+      "A shared platform limits a partner to what the components can express. That is what let one system serve six countries and the languages the government apps were missing.",
     result:
-      "Government apps could serve farmers who speak those low-resource languages.",
-    stack: ["Public sector", "Partner scoping", "Languages"],
-  },
-  {
-    slug: "access-and-queries",
-    name: "Access and plain-English queries",
-    org: "Karya",
-    metric: { value: "Seconds", label: "To provision access" },
-    summary:
-      "Roles in the product, not in the database. Operations ask for live numbers in plain English, inside an allow-list.",
-    problem:
-      "Access was edited in the database by hand, and operations could not pull live data without engineering.",
-    context:
-      "Internal PMs and operations, and external data workers and clients, do not share the same rights. Data privacy comes first for both. The reporting gap was the same shape: a queue of questions waiting on someone who can write SQL.",
-    did: [
-      "Added an authorization layer that admits only authorized users, and a user screen so teams manage access on the platform.",
-      "4 global and 5 project roles across 100+ API routes. Permissions live in code. Inactive users are denied.",
-      "Shipped an LLM-backed plain-English query tool over live PostgreSQL, with history and reusable templates.",
-      "Guardrail tests limit every generated query to allowed tables.",
-    ],
-    decision:
-      "Put roles in the product and put a hard allow-list in front of generated SQL. Operations get the numbers. They do not get the whole database.",
-    call:
-      "Fewer people can see everything. Provisioning went from hours to seconds, and a coordinator can pull live data without waiting on engineering.",
-    result:
-      "Provisioning went from hours to seconds. Operations pull live data without waiting on engineering.",
-    stack: ["PostgreSQL", "TypeScript", "LLM"],
-    liveUrl: "https://karya.in",
-    demo: "query",
+      "Programs shipped on one platform, with four languages scoped for state apps.",
+    stack: ["TypeScript", "PostgreSQL", "React"],
   },
   {
     slug: "umrain",
@@ -187,18 +164,19 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Pilgrims planning Umrah were dependent on agents for a trip they could have specified themselves: preferences, budget, and dates.",
     context:
-      "I solo-founded it and owned product, pricing, vendors, operations, and support. It ran from 2023 to 2025.",
+      "I solo-founded it alongside a full-time role and owned the site, pricing, vendors, operations, and support. It ran from 2023 to 2025.",
     did: [
-      "Self-serve flow from preferences, budget, and schedule to a home-to-home itinerary.",
-      "A written, itemised quote before booking.",
+      "Solo-built and deployed the site on Cloudflare Workers: prerendered React, TypeScript, and Tailwind, plus an edge API for lead capture (validation, same-origin checks, bot filtering, KV storage, webhook).",
+      "Vitest tests and GitHub Actions CI on the site.",
+      "Turned each quote request into a personalized home-to-home itinerary, written by hand, with an itemised quote before booking.",
       "Drove $43K revenue over the period.",
     ],
     decision:
-      "Show the full price in writing before anyone books, and let the traveler shape the trip without an agent in the middle.",
+      "Show the full price in writing before anyone books, and build the itinerary by hand from the quote.",
     call:
       "Stopped in 2025. Operations could not scale past IATA certification and Saudi Arabia travel regulations. The product worked. The operating license did not.",
     result: "$43K revenue. Shut down in 2025 on certification and regulation, not on demand.",
-    stack: ["Founder", "Pricing", "Operations"],
+    stack: ["React", "TypeScript", "Cloudflare Workers", "Vitest"],
     liveUrl: "https://umrain.in",
   },
 ];
@@ -218,33 +196,26 @@ export type Principle = {
 
 export const principles: Principle[] = [
   {
-    id: "discover",
-    label: "Discover",
-    title: "Sit with the people who run the work.",
-    body: "For MahaVISTAAR I scoped with ministers, officers, and local coordinators before collection started. The gap was not a missing screen. Farmers who speak Dehwali Bhili, Mavachi, and Pawari could not use the government apps.",
-    proof: "Marathi plus three low-resource languages, scoped with the state.",
-  },
-  {
-    id: "scope",
-    label: "Scope",
-    title: "Write the decision down, including what you will not build.",
-    body: "Task Preview started as a PRD: user stories, acceptance criteria, and non-goals. The locked rule was that every task stays in Preview, payouts off, until operations approves it.",
-    proof: "Task issues fell by close to 90%.",
+    id: "decide",
+    label: "Decide",
+    title: "Write the rule down, then enforce it in code.",
+    body: "I write the spec first: user stories, acceptance criteria, and non-goals. The key rule, that nothing is paid before approval, lives in a database transaction, not in a setting someone can change by mistake.",
+    proof: "Pre-launch issues fell by close to 90%.",
     demo: "preview",
   },
   {
     id: "ship",
     label: "Ship",
-    title: "Give operations a product, not a ticket queue.",
-    body: "Platform by Karya is 30+ components, so a new program, including for low-bandwidth and low-literacy users, does not need a new build. Access follows the same idea: 4 global and 5 project roles across 100+ API routes. Provisioning takes seconds, not a hand edit in the database.",
-    proof: "Hours to seconds. A data operation takes more than 50% less time.",
+    title: "Make the product configurable, not a new build each time.",
+    body: "A shared TypeScript component library lets a new program be assembled from configuration. Access follows the same idea: role-based permissions across 100+ API routes, managed from a screen.",
+    proof: "Access provisioning went from hours to seconds.",
   },
   {
     id: "measure",
     label: "Measure",
-    title: "A number the partner can argue with.",
-    body: "I design the evaluation rubric with the AI team, run human review on the platform, and read the results with the partner. Samiksha with Microsoft was 23,000+ real queries and 150,000+ human evaluations. Task Health is the same habit inside the product: 7 checks, each opening the screen that fixes the blocker.",
-    proof: "150,000+ human evaluations.",
+    title: "Put the check on the screen that fixes the problem.",
+    body: "Each automated health check opens the screen where the problem can be fixed, so the person who finds an issue can resolve it without an engineer.",
+    proof: "7 checks, each with a fix.",
     demo: "health",
   },
 ];
@@ -264,78 +235,81 @@ export const experiences: Role[] = [
   {
     company: "Karya",
     url: "https://karya.in",
-    role: "Senior Product Engineer, product owner",
-    period: "2024 – Present",
+    role: "Senior Product Engineer (Full Stack)",
+    period: "Sep 2024 – Present",
     location: "Bengaluru",
     summary:
-      "Product owner for Platform by Karya, an AI data and evaluation platform. Client discovery through deployment, with AI engineers, software engineers, and operations.",
+      "Full stack on a data-collection platform for operations teams and workers across six countries. TypeScript, React, Node.js, and PostgreSQL.",
     highlights: [
-      "Platform: 65M+ tasks, 70+ languages, 6 countries. 30+ components so operations assemble a program, including for low-bandwidth and low-literacy users, without a new build.",
-      "Partners: pipelines with Google, IISc, Microsoft, and Anthropic. Project Apollo, 100,000 hours, 22 languages, 60,000 workers, $2M in wages. Project Vaani with Google and IISc, 6,000 hours, 24K+ speakers, 30 districts.",
-      "Public sector: MahaVISTAAR with the Maharashtra government. Language datasets for the Government of India. Adolescent-health data with the Karnataka Health Promotion Trust.",
-      "Evaluation: Samiksha with Microsoft, 23,000+ queries and 150,000+ human evaluations. An Anthropic evaluation, 10,000 community queries, 30,000+ tasks, 7 languages.",
-      "Task Preview and Task Health: issues down by close to 90%, a data operation more than 50% faster, 7 automated checks.",
-      "Access and reporting: 4 global and 5 project roles across 100+ API routes, hours to seconds. Plain-English queries over live PostgreSQL, limited to allowed tables.",
+      "Role-based authorization across 100+ API routes. Access provisioning went from hours to seconds.",
+      "Staged release workflow with a payout hold, enforced in one database transaction. Pre-launch issues fell by close to 90%.",
+      "Shared TypeScript component library (30+ components) for the web portal and the Android app. 65M+ tasks, 70+ languages, 6 countries.",
+      "Built a natural-language query tool over PostgreSQL, so non-engineers pull live data.",
+      "Speech and evaluation data programs for Google, Microsoft, Anthropic, IISc, and state governments.",
     ],
   },
   {
     company: "Umrain",
     url: "https://umrain.in",
-    role: "Founder",
+    role: "Founder (alongside full-time role)",
     period: "2023 – 2025",
     location: "Bengaluru",
     founder: true,
     summary:
-      "Bootstrapped product for planning and booking Umrah without agents. $43K revenue. Stopped in 2025.",
+      "Bootstrapped Umrah planning product, built and run alongside a full-time role. $43K revenue. Stopped in 2025.",
     highlights: [
-      "Owned product, pricing, vendors, operations, and support.",
-      "Self-serve flow from preferences, budget, and schedule to a home-to-home itinerary, with a written, itemised quote before booking.",
+      "Solo-built and deployed the site on Cloudflare Workers: prerendered React, TypeScript, and Tailwind, plus an edge API for lead capture, with Vitest and GitHub Actions CI.",
+      "Turned quote requests into personalized home-to-home itineraries, written by hand, with an itemised quote before booking.",
       "Stopped because operations could not scale past IATA certification and Saudi Arabia travel regulations.",
     ],
   },
   {
     company: "ZopSmart",
     url: "https://zopsmart.com",
-    role: "Product Engineer",
-    period: "2021 – 2024",
+    role: "Software Engineer",
+    period: "Jan 2021 – Aug 2024",
     location: "Bengaluru",
     summary:
-      "Product scope on grocery and HR SaaS. Worked with the CTO, prioritized with stakeholders, and shipped from the backlog through launch.",
+      "Grocery, HR, and consumer SaaS. Shipped from the backlog through launch, with the CTO and stakeholders.",
     highlights: [
-      "Kroger, US grocery e-commerce: homepage and category-discovery redesign on the 2nd-largest US grocery e-commerce SaaS. Click-through rose 3× and product sales rose 12%.",
-      "EazyUpdates, task-management SaaS: owned 50% of the product, including leave and payroll tracking for HR stakeholders.",
+      "Kroger, US grocery e-commerce: homepage and category-discovery flows on the 2nd-largest US grocery e-commerce SaaS. Click-through rose 3× and product sales rose 12%.",
+      "EazyUpdates, task-management SaaS: leave and payroll tracking for HR, plus GitHub and Google Calendar integrations. About half of the product build.",
+      "Smrize, productivity SaaS: mobile-first book summaries with audio. Traffic rose 20%, with 24-minute average daily sessions.",
     ],
   },
 ];
 
 export const skillGroups = [
   {
-    title: "Product",
-    items: [
-      "Problem framing",
-      "Roadmapping",
-      "PRDs",
-      "User stories",
-      "Acceptance criteria",
-      "Partner scoping",
-    ],
+    title: "Languages",
+    items: ["TypeScript", "JavaScript", "SQL", "Python"],
+  },
+  {
+    title: "Frontend",
+    items: ["React", "Next.js", "Redux Toolkit", "Chakra UI", "Tailwind CSS"],
+  },
+  {
+    title: "Backend",
+    items: ["Node.js", "Koa", "REST", "Joi", "GraphQL", "RBAC"],
+  },
+  {
+    title: "Data",
+    items: ["PostgreSQL", "Schema design", "Migrations", "Transactions"],
+  },
+  {
+    title: "Quality",
+    items: ["Jest", "React Testing Library", "Vitest", "GitHub Actions", "Sentry"],
   },
   {
     title: "AI",
-    items: [
-      "LLM evaluation",
-      "Evaluation rubrics",
-      "Human feedback data",
-      "Training-data pipelines",
-      "LLM text-to-SQL",
-    ],
+    items: ["LLM integration", "Natural-language query tool", "Evaluation pipelines"],
   },
   {
-    title: "Technical",
-    items: ["SQL", "PostgreSQL", "JavaScript", "TypeScript", "React", "Node.js", "Figma", "Cursor", "Python"],
+    title: "Product",
+    items: ["PRDs", "Technical design", "Partner discovery", "Metric definition"],
   },
   {
-    title: "Languages",
+    title: "Spoken",
     items: ["English", "Arabic (basic)"],
   },
 ];

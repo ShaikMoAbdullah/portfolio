@@ -24,7 +24,7 @@ export function Contact() {
         <SectionHeading
           index="04 — Contact"
           id="contact-heading"
-          title="Tell me about the product."
+          title="Tell me about the role."
           lede="Email and WhatsApp are the fastest way to reach me."
         />
         <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">

@@ -13,7 +13,7 @@ function spot(event: MouseEvent<HTMLElement>) {
 }
 
 function Card({ study }: { study: CaseStudy }) {
-  const wide = study.featured || study.founder;
+  const wide = Boolean(study.featured || study.founder);
 
   return (
     <article
@@ -94,8 +94,8 @@ export function WorkGrid() {
         <SectionHeading
           index="01 — Work"
           id="work-heading"
-          title="Programs, not feature lists."
-          lede="Open a story. Each one is the problem, the call I made, and the result."
+          title="Systems I shipped."
+          lede="Open a story. Each one is the problem, the engineering call, and the result."
         />
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {caseStudies.map((study) => (

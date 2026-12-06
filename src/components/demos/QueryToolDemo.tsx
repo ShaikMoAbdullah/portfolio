@@ -5,20 +5,21 @@ import { useState } from "react";
 const examples = [
   {
     id: "marathi",
-    ask: "Marathi tasks completed this month",
+    ask: "Items completed this month, by language",
     allowed: true,
-    body: `SELECT COUNT(*) AS tasks
-FROM tasks
-WHERE language = 'marathi'
-  AND completed_at >= DATE_TRUNC('month', NOW());`,
+    body: `SELECT language, COUNT(*) AS items
+FROM items
+WHERE completed_at >= DATE_TRUNC('month', NOW())
+GROUP BY language;`,
   },
   {
-    id: "apollo",
-    ask: "Wages paid on Project Apollo",
+    id: "payouts",
+    ask: "Payouts this month, by program",
     allowed: true,
-    body: `SELECT SUM(amount) AS wages_paid
+    body: `SELECT program, SUM(amount) AS payouts
 FROM payouts
-WHERE project = 'apollo';`,
+WHERE paid_at >= DATE_TRUNC('month', NOW())
+GROUP BY program;`,
   },
   {
     id: "phones",

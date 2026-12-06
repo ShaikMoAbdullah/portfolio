@@ -82,7 +82,7 @@
     \mbox{\href{https://github.com/shaikmoabdullah}{\faGithub\ github.com/shaikmoabdullah}} \ \textbar\ %
     \mbox{\href{https://x.com/shaikmoabdullah}{\faTwitter\ x.com/shaikmoabdullah}}
   }\\[4pt]
-  {\small Senior Product Engineer with 5+ years shipping SaaS end to end. Founder of Umrain (\$43K revenue).}
+  {\small Senior Product Engineer (full stack: TypeScript, React, Node.js, PostgreSQL). 5+ years taking B2B SaaS from the design through production. Founder of Umrain (\$43K revenue).}
 \end{center}
 
 %------------------------------- SKILLS + EDUCATION ---------------------------
@@ -90,12 +90,13 @@
 \begin{minipage}[t]{0.66\textwidth}
 \section{Technical Skills}
 \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
-  \skill{Languages}{JavaScript (ES6+), TypeScript, SQL}
-  \skill{Frontend}{React, Next.js, Tailwind CSS}
-  \skill{Backend \& APIs}{Node.js, GraphQL, Hasura, REST APIs, PostgreSQL}
-  \skill{AI \& NLP}{Conversational Interfaces, LLM Integration}
-  \skill{Testing}{Jest, React Testing Library, Unit \& Integration Testing}
-  \skill{Integrations \& Tools}{GitHub API, Google Calendar API, Git, Linux}
+  \skill{Languages}{TypeScript, JavaScript, SQL, Python}
+  \skill{Frontend}{React, Redux Toolkit, Next.js, Chakra UI, Tailwind CSS}
+  \skill{Backend}{Node.js, Koa, REST, Joi, GraphQL (Hasura), RBAC}
+  \skill{Data}{PostgreSQL: schema design, migrations, transactions}
+  \skill{Quality}{Jest, React Testing Library, Vitest, GitHub Actions, Sentry}
+  \skill{AI}{LLM integration, natural-language query tool, LLM evaluation}
+  \skill{Product}{PRDs, technical design, partner discovery, metric definition}
 \end{tabularx}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.31\textwidth}
@@ -111,22 +112,23 @@
 %------------------------------- EXPERIENCE -----------------------------------
 \section{Professional Experience}
 
-\entry{\href{https://karya.in}{Karya}}{Senior Product Engineer}{Bengaluru, India}{Sep 2024 -- Present}
-{\small\textit{Platform for large-scale data collection, task operations, and worker payments.}}
+\entry{\href{https://karya.in}{Karya}}{Senior Product Engineer (Full Stack)}{Bengaluru, India}{Sep 2024 -- Present}
+{\small\textit{Data-collection and payments platform for operations teams and workers in 6 countries. 65M+ tasks, 70+ languages. Partners include Google, Microsoft, Anthropic, and IISc.}}
 \begin{itemize}
-  \item Rebuilt platform authorization as \textbf{project-scoped RBAC and ReBAC} across \textbf{100+ API routes}, with \textbf{4 global and 5 project roles}, permissions defined in code, and a self-serve role-management UI that cut access provisioning \textbf{from hours to seconds}.
-  \item Onboarded \textbf{Google} and \textbf{OpenAI} as clients and \textbf{Anthropic} and \textbf{Microsoft} as partners onto Karya's PaaS platform, leading technical discovery, scoping integration architectures, and managing production deployments.
-  \item Designed and shipped a \textbf{Natural Language Query (NLQ)} interface so non-technical stakeholders can query live \textbf{PostgreSQL} databases in plain English, removing SQL dependency for end users.
-  \item Designed a task \textbf{Preview} stage so every task is validated end to end before it goes live. Promotion runs in \textbf{one database transaction}, keeps payouts off during testing, and rebuilds worker assignments in dependency order.
-  \item Shipped \textbf{task health} on the task page with \textbf{7 automated checks} (assignments, microtasks, completion policy, upstream tasks, avatar linking, rejected work, and boxes), each linking to the screen that fixes the issue.
-  \item Built \textbf{30+ modular task components}, including audio transcription, image annotation, and fill-in-the-blanks, so new data-collection tasks can be assembled from configuration, including for workers in low-bandwidth, low-literacy environments.
+  \item Built \textbf{role-based authorization} for an API with \textbf{100+ routes} (Koa, PostgreSQL, React): \textbf{4 global and 5 project roles}, permissions defined in code, inactive users denied, and a self-serve admin screen. Access provisioning went \textbf{from hours to seconds}.
+  \item Built a \textbf{staged release workflow}: items are reviewed in staging with payouts off until an approval step passes. Promotion runs in \textbf{one database transaction} and rebuilds dependent records in order. Pre-launch issues fell by \textbf{close to 90\%}, and a review operation takes \textbf{more than 50\% less time}.
+  \item Built a shared \textbf{TypeScript component library} (30+ components, including audio transcription and image annotation) used by the web portal and the Android app, so new data-collection programs are configured instead of built.
+  \item Shipped an automated \textbf{health-check} panel for each program: \textbf{7 rules}, each linking to the screen that fixes the issue.
+  \item Built \textbf{automated worker notifications} with templates and deep links, including a rejection notice that opens the feedback screen, so workers see the outcome on their own.
+  \item Built a \textbf{natural-language-to-SQL tool} (React, TypeScript) over PostgreSQL: query input, results, history, and reusable templates, so non-technical teams pull live data without engineering.
+  \item Co-designed and deployed \textbf{speech and evaluation data pipelines} for Google, Microsoft, Anthropic, and IISc: 6,000 hours of speech from 24K+ speakers, and 150,000+ human evaluations.
 \end{itemize}
 
-\entry{Umrain}{Founder}{Bengaluru, India}{2023 -- 2025}
+\entry{\href{https://umrain.in}{Umrain}}{Founder}{Bengaluru, India}{2023 -- 2025}
 \begin{itemize}
-  \item Founded a travel-tech startup helping travelers plan and book Umrah independently, without traditional agents, and drove \textbf{\$43K in revenue} over the period as a bootstrapped, solo-built venture. Stopped in 2025: operations could not scale past \textbf{IATA} certification and Saudi Arabia travel regulations.
-  \item Built a self-serve platform that generates fully customized, end-to-end (home-to-home) Umrah itineraries tailored to each traveler's preferences, budget, and schedule.
-  \item Owned product, technology, operations, vendor partnerships, and customer support end to end, including supplier and ground logistics, pricing, and compliance.
+  \item Solo-founded a bootstrapped product for planning and booking Umrah without agents and drove \textbf{\$43K in revenue}. Stopped in 2025: operations could not scale past \textbf{IATA} certification and Saudi Arabia travel regulations.
+  \item Solo-built and deployed the site on \textbf{Cloudflare Workers}: prerendered React, TypeScript, and Tailwind, plus an edge API for lead capture (validation, same-origin checks, bot filtering, KV storage, webhook), with Vitest and GitHub Actions CI.
+  \item Turned quote requests into personalized home-to-home itineraries, written by hand, with an itemised quote before booking.
 \end{itemize}
 
 \entry{\href{https://zopsmart.com}{ZopSmart}}{Software Engineer}{Bengaluru, India}{Jan 2021 -- Aug 2024}

@@ -23,9 +23,9 @@ const baseUrl = "https://shaikmoabdullah.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
-  title: "Shaik Mohammad Abdullah | Product Owner | shaikmoabdullah.com",
+  title: "Shaik Mohammad Abdullah | Senior Product Engineer | shaikmoabdullah.com",
   description:
-    "Shaik Mohammad Abdullah (shaikmoabdullah) — product owner for AI applications in the public sector. 5+ years taking products from client scoping through delivery, the last two on LLM evaluation, training data, and AI tools with governments and frontier labs.",
+    "Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B SaaS, from authorization and release workflows through production.",
   applicationName: "Shaik Mohammad Abdullah",
   authors: [{ name: "Shaik Mohammad Abdullah", url: baseUrl }],
   creator: "Shaik Mohammad Abdullah",
@@ -34,14 +34,10 @@ export const metadata: Metadata = {
     "shaik mohammad abdullah",
     "shaikmoabdullah",
     "shaikmoabdullah.com",
-    "Product Owner",
-    "AI applications",
-    "Public sector",
-    "LLM evaluation",
-    "Training data",
     "Senior Product Engineer",
-    "React",
+    "Full stack",
     "TypeScript",
+    "React",
     "Node.js",
     "PostgreSQL",
     "Arabic",
@@ -49,9 +45,9 @@ export const metadata: Metadata = {
     "Bengaluru",
   ],
   openGraph: {
-    title: "Shaik Mohammad Abdullah | Product Owner | shaikmoabdullah.com",
+    title: "Shaik Mohammad Abdullah | Senior Product Engineer | shaikmoabdullah.com",
     description:
-      "Shaik Mohammad Abdullah (shaikmoabdullah) — product owner for AI applications in the public sector. 5+ years from client scoping through delivery, the last two on LLM evaluation, training data, and AI tools with governments and frontier labs.",
+      "Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B SaaS from the design through production.",
     url: baseUrl,
     siteName: "Shaik Mohammad Abdullah",
     images: [
@@ -67,9 +63,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shaik Mohammad Abdullah | Product Owner | shaikmoabdullah.com",
+    title: "Shaik Mohammad Abdullah | Senior Product Engineer | shaikmoabdullah.com",
     description:
-      "Shaik Mohammad Abdullah (shaikmoabdullah) — product owner for AI applications in the public sector. LLM evaluation, training data, and AI tools with governments and frontier labs.",
+      "Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. TypeScript, React, Node.js, and PostgreSQL.",
   },
   alternates: {
     canonical: baseUrl,
@@ -92,22 +88,18 @@ export default function RootLayout({
     name: "Shaik Mohammad Abdullah",
     alternateName: ["shaikmoabdullah", "shaikmoabdullah.com"],
     url: baseUrl,
-    jobTitle: "Product Owner",
+    jobTitle: "Senior Product Engineer",
     description:
-      "Product owner for AI applications in the public sector. 5+ years taking products from client scoping through delivery, the last two on LLM evaluation, training data, and AI tools with governments and frontier labs. Based in Bangalore, India.",
+      "Senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B SaaS, from authorization and release workflows through production. Based in Bangalore, India.",
     knowsAbout: [
-      "Product ownership",
-      "AI applications",
-      "Public sector",
-      "LLM evaluation",
-      "Evaluation rubrics",
-      "Human feedback data",
-      "Training-data pipelines",
-      "Partner scoping",
-      "React",
       "TypeScript",
+      "React",
       "Node.js",
       "PostgreSQL",
+      "Authorization",
+      "Migrations",
+      "LLM evaluation",
+      "PRDs",
       "Arabic",
     ],
     address: {
@@ -128,9 +120,9 @@ export default function RootLayout({
   const webPageSchema = {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    name: "Shaik Mohammad Abdullah | Product Owner | shaikmoabdullah.com",
+    name: "Shaik Mohammad Abdullah | Senior Product Engineer | shaikmoabdullah.com",
     description:
-      "Portfolio of Shaik Mohammad Abdullah (shaikmoabdullah) — product owner for AI applications in the public sector. Experience, projects, skills, and contact.",
+      "Portfolio of Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. Experience, projects, skills, and contact.",
     url: baseUrl,
     mainEntity: { "@id": `${baseUrl}#person` },
     author: { "@type": "Person", name: "Shaik Mohammad Abdullah", url: baseUrl },
