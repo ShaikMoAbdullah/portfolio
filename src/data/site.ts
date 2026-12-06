@@ -11,7 +11,7 @@ export const profile = {
 };
 
 export const heroMetrics = [
-  { target: 100, suffix: "+", label: "API routes secured", context: "Role-based access, defined in code" },
+  { target: 100, suffix: "+", label: "API routes secured", context: "Permit.io, RBAC and ReBAC, defined in code" },
   { target: 90, prefix: "~", suffix: "%", label: "Fewer pre-launch issues", context: "Staged release and health checks" },
   { target: 65, suffix: "M+", label: "Tasks on the platform", context: "Data-collection platform, 6 countries" },
 ] as const;
@@ -51,7 +51,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "access-and-queries",
-    name: "Role-based access and plain-English queries",
+    name: "Access control and plain-English queries",
     org: "Karya",
     featured: true,
     metric: { value: "Seconds", label: "To provision access" },
@@ -62,7 +62,7 @@ export const caseStudies: CaseStudy[] = [
     context:
       "Internal staff, external workers, and clients need different rights, and the data is sensitive. Every access change was a request to engineering.",
     did: [
-      "Built role-based authorization for an API with 100+ routes: 4 global and 5 project roles, enforced in code, inactive users denied, and an admin role that cannot be reassigned.",
+      "Integrated Permit.io for RBAC and ReBAC on an API with 100+ routes: 4 global and 5 project roles, permissions in code, inactive users denied, and a self-serve admin screen.",
       "Built the admin screen for granting roles (React, TypeScript), so provisioning takes seconds instead of hours.",
       "Built a natural-language query tool over PostgreSQL: query input, results, saved history, and reusable templates.",
     ],
@@ -72,7 +72,7 @@ export const caseStudies: CaseStudy[] = [
       "Fewer people can see everything, and non-engineers get live numbers without waiting on a request queue.",
     result:
       "Access provisioning went from hours to seconds. Non-engineers pull live data without engineering support.",
-    stack: ["TypeScript", "React", "Koa", "PostgreSQL"],
+    stack: ["TypeScript", "React", "Koa", "PostgreSQL", "Permit.io"],
     liveUrl: "https://karya.in",
     demo: "query",
   },
@@ -207,7 +207,7 @@ export const principles: Principle[] = [
     id: "ship",
     label: "Ship",
     title: "Make the product configurable, not a new build each time.",
-    body: "A shared TypeScript component library lets a new program be assembled from configuration. Access follows the same idea: role-based permissions across 100+ API routes, managed from a screen.",
+    body: "A shared TypeScript component library lets a new program be assembled from configuration. Access follows the same idea: Permit.io with RBAC and ReBAC across 100+ API routes, managed from a screen.",
     proof: "Access provisioning went from hours to seconds.",
   },
   {
@@ -241,11 +241,13 @@ export const experiences: Role[] = [
     summary:
       "Full stack on a data-collection platform for operations teams and workers across six countries. TypeScript, React, Node.js, and PostgreSQL.",
     highlights: [
-      "Role-based authorization across 100+ API routes. Access provisioning went from hours to seconds.",
+      "Integrated Permit.io for RBAC and ReBAC across 100+ API routes. Access provisioning went from hours to seconds.",
       "Staged release workflow with a payout hold, enforced in one database transaction. Pre-launch issues fell by close to 90%.",
       "Shared TypeScript component library (30+ components) for the web portal and the Android app. 65M+ tasks, 70+ languages, 6 countries.",
       "Built a natural-language query tool over PostgreSQL, so non-engineers pull live data.",
       "Speech and evaluation data programs for Google, Microsoft, Anthropic, IISc, and state governments.",
+      "Work daily in the Karya TypeScript monorepo (npm workspaces, Lerna) across backend, auth, payments, cron, frontend, and shared packages.",
+      "Use Cursor daily for AI-assisted development, and continuously review the code it produces before it ships.",
     ],
   },
   {
@@ -290,7 +292,7 @@ export const skillGroups = [
   },
   {
     title: "Backend",
-    items: ["Node.js", "Koa", "REST", "Joi", "GraphQL", "RBAC"],
+    items: ["Node.js", "Koa", "REST", "Joi", "Permit.io", "RBAC", "ReBAC"],
   },
   {
     title: "Data",
@@ -302,7 +304,7 @@ export const skillGroups = [
   },
   {
     title: "AI",
-    items: ["LLM integration", "Natural-language query tool", "Evaluation pipelines"],
+    items: ["Cursor", "Code review", "LLM integration", "LLM evaluation"],
   },
   {
     title: "Product",

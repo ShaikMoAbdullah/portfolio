@@ -21,7 +21,7 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
             Full stack in TypeScript, React, Node.js, and PostgreSQL. 5+ years
-            taking B2B SaaS from the design through production.
+            taking B2B, B2C SaaS from the design through production.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <a

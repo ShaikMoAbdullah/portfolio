@@ -3,7 +3,7 @@
 %  Single-column, ATS-friendly, Overleaf-compatible (pdfLaTeX)
 %  Standard packages only. Compile with: pdfLaTeX
 %==============================================================================
-\documentclass[letterpaper,10.5pt]{article}
+\documentclass[letterpaper,10pt]{article}
 
 %------------------------------- PACKAGES -------------------------------------
 \usepackage[T1]{fontenc}            % proper font encoding (selectable text -> ATS safe)
@@ -32,19 +32,57 @@
 \hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
 
 % Tighten line spacing slightly for density without crowding
-\linespread{1.04}
+\linespread{1.02}
+
+% Article only provides 10/11/12pt. 11pt spills onto a second page, so scale
+% the 10pt sizes together until the text block meets the bottom margin.
+\newcommand{\resumeScale}{1.035}
+\makeatletter
+\newcommand{\scalefont}[3]{%
+  \dimen0=#2pt\relax
+  \dimen0=\resumeScale\dimen0\relax
+  \dimen2=#3pt\relax
+  \dimen2=\resumeScale\dimen2\relax
+  \edef\resumeFontTmp{%
+    \noexpand\DeclareRobustCommand\noexpand#1{%
+      \noexpand\@setfontsize\noexpand#1{\the\dimen0}{\the\dimen2}}}%
+  \resumeFontTmp
+}
+\scalefont{\normalsize}{10}{12}
+\scalefont{\small}{9}{11}
+\scalefont{\footnotesize}{8}{9.5}
+\scalefont{\scriptsize}{7}{8}
+\scalefont{\tiny}{5}{6}
+\scalefont{\large}{12}{14}
+\scalefont{\Large}{14.4}{18}
+\scalefont{\LARGE}{17.28}{22}
+\scalefont{\huge}{20.74}{25}
+\scalefont{\Huge}{24.88}{30}
+\makeatother
+\AtBeginDocument{\normalsize}
+\setlength{\topskip}{\resumeScale\topskip}
+
+\newlength{\sectionBefore}
+\newlength{\sectionAfter}
+\newlength{\listSep}
+\setlength{\sectionBefore}{6pt}
+\setlength{\sectionAfter}{4pt}
+\setlength{\listSep}{1pt}
+\setlength{\sectionBefore}{\resumeScale\sectionBefore}
+\setlength{\sectionAfter}{\resumeScale\sectionAfter}
+\setlength{\listSep}{\resumeScale\listSep}
 
 %------------------------------- SECTION TITLES -------------------------------
 \titleformat{\section}
   {\large\bfseries\scshape\color{accent}}   % small-caps, bold, accent color
   {}{0pt}{}[\color{rule}\titlerule]
-\titlespacing*{\section}{0pt}{6pt}{4pt}
+\titlespacing*{\section}{0pt}{\sectionBefore}{\sectionAfter}
 
 %------------------------------- LIST STYLE -----------------------------------
 \setlist[itemize]{
   leftmargin=1.3em,
-  topsep=2pt,
-  itemsep=2pt,
+  topsep=\listSep,
+  itemsep=\listSep,
   parsep=0pt,
   label=\textcolor{accent}{\small$\bullet$}
 }
@@ -60,7 +98,7 @@
     \textbf{#1} & \textbf{#4} \\
     \textit{#2} & \textit{#3} \\
   \end{tabularx}%
-  \vspace{1pt}
+  \vspace{\resumeScale\dimexpr1pt\relax}
 }
 
 % Skill row: category (bold) : items
@@ -73,7 +111,7 @@
 
 %------------------------------- HEADER ---------------------------------------
 \begin{center}
-  {\Huge\bfseries Shaik Mohammad Abdullah}\\[5pt]
+  {\Huge\bfseries Shaik Mohammad Abdullah}\\[\resumeScale\dimexpr5pt\relax]
   {\footnotesize
     \href{mailto:shaikmoabdullah@gmail.com}{\faEnvelope\ shaikmoabdullah@gmail.com} \ \textbar\ %
     \href{https://wa.me/918748057505}{\faWhatsapp\ +91-8748057505} \ \textbar\ %
@@ -81,8 +119,8 @@
     \mbox{\href{https://linkedin.com/in/shaikmoabdullah}{\faLinkedin\ linkedin.com/in/shaikmoabdullah}}\\
     \mbox{\href{https://github.com/shaikmoabdullah}{\faGithub\ github.com/shaikmoabdullah}} \ \textbar\ %
     \mbox{\href{https://x.com/shaikmoabdullah}{\faTwitter\ x.com/shaikmoabdullah}}
-  }\\[4pt]
-  {\small Senior Product Engineer (full stack: TypeScript, React, Node.js, PostgreSQL). 5+ years taking B2B SaaS from the design through production. Founder of Umrain (\$43K revenue).}
+  }\\[\resumeScale\dimexpr4pt\relax]
+  {\small Senior Product Engineer (full stack: TypeScript, React, Node.js, PostgreSQL). 5+ years of B2B, B2C SaaS.}
 \end{center}
 
 %------------------------------- SKILLS + EDUCATION ---------------------------
@@ -92,10 +130,10 @@
 \begin{tabularx}{\linewidth}{@{}l >{\raggedright\arraybackslash}X@{}}
   \skill{Languages}{TypeScript, JavaScript, SQL, Python}
   \skill{Frontend}{React, Redux Toolkit, Next.js, Chakra UI, Tailwind CSS}
-  \skill{Backend}{Node.js, Koa, REST, Joi, GraphQL (Hasura), RBAC}
+  \skill{Backend}{Node.js, Koa, REST, Joi, Permit.io, RBAC, ReBAC}
   \skill{Data}{PostgreSQL: schema design, migrations, transactions}
   \skill{Quality}{Jest, React Testing Library, Vitest, GitHub Actions, Sentry}
-  \skill{AI}{LLM integration, natural-language query tool, LLM evaluation}
+  \skill{AI}{Cursor daily, code review, LLM integration, LLM evaluation}
   \skill{Product}{PRDs, technical design, partner discovery, metric definition}
 \end{tabularx}
 \end{minipage}\hfill
@@ -115,20 +153,21 @@
 \entry{\href{https://karya.in}{Karya}}{Senior Product Engineer (Full Stack)}{Bengaluru, India}{Sep 2024 -- Present}
 {\small\textit{Data-collection and payments platform for operations teams and workers in 6 countries. 65M+ tasks, 70+ languages. Partners include Google, Microsoft, Anthropic, and IISc.}}
 \begin{itemize}
-  \item Built \textbf{role-based authorization} for an API with \textbf{100+ routes} (Koa, PostgreSQL, React): \textbf{4 global and 5 project roles}, permissions defined in code, inactive users denied, and a self-serve admin screen. Access provisioning went \textbf{from hours to seconds}.
+  \item Integrated \textbf{Permit.io} for \textbf{RBAC and ReBAC} on an API with \textbf{100+ routes} (Koa, PostgreSQL, React): \textbf{4 global and 5 project roles}, permissions in code, inactive users denied, and a self-serve admin screen. Provisioning went \textbf{from hours to seconds}.
   \item Built a \textbf{staged release workflow}: items are reviewed in staging with payouts off until an approval step passes. Promotion runs in \textbf{one database transaction} and rebuilds dependent records in order. Pre-launch issues fell by \textbf{close to 90\%}, and a review operation takes \textbf{more than 50\% less time}.
   \item Built a shared \textbf{TypeScript component library} (30+ components, including audio transcription and image annotation) used by the web portal and the Android app, so new data-collection programs are configured instead of built.
   \item Shipped an automated \textbf{health-check} panel for each program: \textbf{7 rules}, each linking to the screen that fixes the issue.
   \item Built \textbf{automated worker notifications} with templates and deep links, including a rejection notice that opens the feedback screen, so workers see the outcome on their own.
   \item Built a \textbf{natural-language-to-SQL tool} (React, TypeScript) over PostgreSQL: query input, results, history, and reusable templates, so non-technical teams pull live data without engineering.
   \item Co-designed and deployed \textbf{speech and evaluation data pipelines} for Google, Microsoft, Anthropic, and IISc: 6,000 hours of speech from 24K+ speakers, and 150,000+ human evaluations.
+  \item Work daily in the Karya \textbf{TypeScript monorepo} (npm workspaces, Lerna) across backend, auth, payments, cron, frontend, and shared packages.
+  \item Use \textbf{Cursor} daily for AI-assisted development, and continuously review the code it produces before it ships.
 \end{itemize}
 
 \entry{\href{https://umrain.in}{Umrain}}{Founder}{Bengaluru, India}{2023 -- 2025}
 \begin{itemize}
   \item Solo-founded a bootstrapped product for planning and booking Umrah without agents and drove \textbf{\$43K in revenue}. Stopped in 2025: operations could not scale past \textbf{IATA} certification and Saudi Arabia travel regulations.
   \item Solo-built and deployed the site on \textbf{Cloudflare Workers}: prerendered React, TypeScript, and Tailwind, plus an edge API for lead capture (validation, same-origin checks, bot filtering, KV storage, webhook), with Vitest and GitHub Actions CI.
-  \item Turned quote requests into personalized home-to-home itineraries, written by hand, with an itemised quote before booking.
 \end{itemize}
 
 \entry{\href{https://zopsmart.com}{ZopSmart}}{Software Engineer}{Bengaluru, India}{Jan 2021 -- Aug 2024}

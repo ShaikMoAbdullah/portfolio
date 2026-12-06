@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: "Shaik Mohammad Abdullah | Senior Product Engineer | shaikmoabdullah.com",
   description:
-    "Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B SaaS, from authorization and release workflows through production.",
+    "Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B, B2C SaaS, from authorization and release workflows through production.",
   applicationName: "Shaik Mohammad Abdullah",
   authors: [{ name: "Shaik Mohammad Abdullah", url: baseUrl }],
   creator: "Shaik Mohammad Abdullah",
@@ -47,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Shaik Mohammad Abdullah | Senior Product Engineer | shaikmoabdullah.com",
     description:
-      "Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B SaaS from the design through production.",
+      "Shaik Mohammad Abdullah (shaikmoabdullah) — senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B, B2C SaaS from the design through production.",
     url: baseUrl,
     siteName: "Shaik Mohammad Abdullah",
     images: [
@@ -90,7 +90,7 @@ export default function RootLayout({
     url: baseUrl,
     jobTitle: "Senior Product Engineer",
     description:
-      "Senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B SaaS, from authorization and release workflows through production. Based in Bangalore, India.",
+      "Senior product engineer. Full stack TypeScript, React, Node.js, and PostgreSQL. 5+ years shipping B2B, B2C SaaS, from authorization and release workflows through production. Based in Bangalore, India.",
     knowsAbout: [
       "TypeScript",
       "React",
