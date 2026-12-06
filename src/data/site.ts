@@ -269,7 +269,7 @@ export const experiences: Role[] = [
     company: "ZopSmart",
     url: "https://zopsmart.com",
     role: "Software Engineer",
-    period: "Jan 2021 – Aug 2024",
+    period: "Jun 2021 – Aug 2024",
     location: "Bengaluru",
     summary:
       "Grocery, HR, and consumer SaaS. Shipped from the backlog through launch, with the CTO and stakeholders.",
