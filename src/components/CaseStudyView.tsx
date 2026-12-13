@@ -49,6 +49,18 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
               ))}
             </ul>
           </Block>
+          {study.scale && (
+            <Block label="Scale and reliability">
+              <dl className="grid gap-4 sm:grid-cols-3">
+                {study.scale.map((fact) => (
+                  <div key={fact.label} className="rounded-2xl border border-edge bg-surface p-5">
+                    <dt className="font-serif text-4xl tracking-tight text-metric">{fact.value}</dt>
+                    <dd className="mt-2 text-sm text-muted">{fact.label}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Block>
+          )}
           <Block label="The call">
             <p>{study.decision}</p>
             <p className="mt-3 text-muted">{study.call}</p>

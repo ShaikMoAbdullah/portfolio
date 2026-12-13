@@ -12,7 +12,7 @@ A clean, accessible product engineer portfolio built with Next.js, React, and Ta
 ## Setup
 
 1. Install dependencies: `npm install`
-2. Add your resume PDF to `public/resume.pdf` (for the Download Resume button)
+2. Keep the resume PDF at `public/Shaik_Mohammad_Abdullah_Resume.pdf`. The header, footer, and contact links point to this path (set in `src/data/site.ts` as `profile.resume`).
 3. Run dev server: `npm run dev`
 4. Open [http://localhost:3000](http://localhost:3000)
 
@@ -25,7 +25,7 @@ npm start
 
 ## Deploy
 
-Deploy to Vercel, Netlify, or any static/hybrid host. Remember to add `resume.pdf` to the `public` folder before deploying.
+Deploy to Vercel, Netlify, or any static/hybrid host. Before deploying, make sure `public/Shaik_Mohammad_Abdullah_Resume.pdf` is current, and replace every `TODO` value in the `scale` blocks in `src/data/site.ts`.
 
 ## Google Search (SEO)
 

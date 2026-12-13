@@ -10,10 +10,11 @@ export const profile = {
   resume: "/Shaik_Mohammad_Abdullah_Resume.pdf",
 };
 
+// Hero shows outcomes at scale. Route counts and check counts live in the case studies.
 export const heroMetrics = [
-  { target: 100, suffix: "+", label: "API routes secured", context: "Permit.io, RBAC and ReBAC, defined in code" },
-  { target: 90, prefix: "~", suffix: "%", label: "Fewer pre-launch issues", context: "Staged release and health checks" },
   { target: 65, suffix: "M+", label: "Tasks on the platform", context: "Data-collection platform, 6 countries" },
+  { target: 70, suffix: "+", label: "Languages supported", context: "Shared component library, one system" },
+  { target: 90, prefix: "~", suffix: "%", label: "Fewer pre-launch issues", context: "Staged release and health checks" },
 ] as const;
 
 export const partners = [
@@ -29,6 +30,8 @@ export const partners = [
 
 export type DemoKind = "preview" | "health" | "query";
 
+export type ScaleFact = { value: string; label: string };
+
 export type CaseStudy = {
   slug: string;
   name: string;
@@ -40,6 +43,8 @@ export type CaseStudy = {
   problem: string;
   context: string;
   did: string[];
+  /** Engineering scale: volume, load, latency, reliability. Rendered when present. */
+  scale?: ScaleFact[];
   decision: string;
   call: string;
   result: string;
@@ -72,6 +77,11 @@ export const caseStudies: CaseStudy[] = [
       "Fewer people can see everything, and non-engineers get live numbers without waiting on a request queue.",
     result:
       "Access provisioning went from hours to seconds. Non-engineers pull live data without engineering support.",
+    scale: [
+      { value: "100+", label: "API routes behind one permission model" },
+      { value: "TODO", label: "Permission checks per day at peak" },
+      { value: "TODO", label: "p95 latency of an access check" },
+    ],
     stack: ["TypeScript", "React", "Koa", "PostgreSQL", "Permit.io"],
     liveUrl: "https://karya.in",
     demo: "query",
@@ -99,6 +109,11 @@ export const caseStudies: CaseStudy[] = [
       "Work reaches users later. The wait is the check, and most issues are caught before launch.",
     result:
       "Pre-launch issues fell by close to 90%, and a review operation takes more than 50% less time.",
+    scale: [
+      { value: "~90%", label: "Fewer pre-launch issues" },
+      { value: "7", label: "Automated health rules, each linked to the screen that fixes it" },
+      { value: "TODO", label: "Items promoted per release at peak" },
+    ],
     stack: ["TypeScript", "React", "PostgreSQL", "Jest"],
     demo: "preview",
   },
@@ -124,6 +139,11 @@ export const caseStudies: CaseStudy[] = [
     call:
       "A shared component set takes longer to design, and it limits a program to what the components can express. That constraint is why one system runs in six countries.",
     result: "65M+ tasks, 70+ languages, and 6 countries.",
+    scale: [
+      { value: "65M+", label: "Tasks on one platform" },
+      { value: "6", label: "Countries, served by one shared component set" },
+      { value: "TODO", label: "Peak concurrent workers" },
+    ],
     stack: ["TypeScript", "React", "Node.js", "PostgreSQL"],
     liveUrl: "https://platform.karya.in",
   },
@@ -151,6 +171,11 @@ export const caseStudies: CaseStudy[] = [
       "A shared platform limits a partner to what the components can express. That is what let one system serve six countries and the languages the government apps were missing.",
     result:
       "Programs shipped on one platform, with four languages scoped for state apps.",
+    scale: [
+      { value: "150K+", label: "Human evaluations delivered" },
+      { value: "60,000", label: "Workers across the speech programs" },
+      { value: "22", label: "Languages in the 100,000-hour program" },
+    ],
     stack: ["TypeScript", "PostgreSQL", "React"],
   },
   {
