@@ -83,20 +83,30 @@ export function WorkGrid() {
 
         <Story
           org={umrain.org}
-          title={umrain.name}
+          title="DIY Umrah"
           summary={umrain.summary}
           metric={umrain.metric}
           href={`/work/${umrain.slug}`}
         >
           <div className="rounded-2xl border border-edge bg-page p-5 md:p-6">
             <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
-              Built solo
+              From request to booking
             </p>
-            <ul className="mt-3 divide-y divide-edge text-base leading-relaxed text-foreground">
-              <li className="py-3">A fast site on Cloudflare Workers.</li>
-              <li className="py-3">An edge API that captures leads and filters bots.</li>
-              <li className="py-3">A personalised itinerary and itemised quote for each request.</li>
-            </ul>
+            <ol className="mt-3 divide-y divide-edge text-base leading-relaxed text-foreground">
+              {[
+                "A pilgrim shared preferences, budget, and dates.",
+                "A home-to-home itinerary was built around them.",
+                "Every item was quoted in writing.",
+                "They booked without an agent.",
+              ].map((step, index) => (
+                <li key={step} className="flex gap-4 py-3">
+                  <span aria-hidden="true" className="font-serif text-metric">
+                    {index + 1}
+                  </span>
+                  {step}
+                </li>
+              ))}
+            </ol>
           </div>
         </Story>
 
