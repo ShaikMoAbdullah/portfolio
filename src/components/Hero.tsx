@@ -7,7 +7,7 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[1fr_16rem] md:gap-16 lg:grid-cols-[1fr_20rem]">
         <div>
           <p className="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-muted">
-            {profile.name} · {profile.role}
+            {profile.role}
           </p>
           <h1
             id="hero-heading"
@@ -32,14 +32,6 @@ export function Hero() {
               className="rounded-full px-5 py-2.5 text-sm font-medium text-foreground ring-1 ring-edge transition-colors hover:bg-surface"
             >
               Email me
-            </a>
-            <a
-              href={profile.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full px-5 py-2.5 text-sm font-medium text-foreground ring-1 ring-edge transition-colors hover:bg-surface"
-            >
-              Resume
             </a>
           </div>
         </div>

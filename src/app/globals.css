@@ -109,6 +109,7 @@ html {
   .marquee-track ul {
     animation: none;
     width: 100%;
+    min-width: 0;
     max-width: 72rem;
     margin-inline: auto;
     flex-wrap: wrap;

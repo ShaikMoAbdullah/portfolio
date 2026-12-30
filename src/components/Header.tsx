@@ -20,8 +20,11 @@ export function Header() {
         className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3.5"
         aria-label="Main navigation"
       >
-        <Link href="/#about" className="font-serif text-2xl tracking-tight text-foreground">
-          Abdullah
+        <Link href="/#about" className="leading-none text-foreground">
+          <span className="block text-[0.6rem] font-semibold uppercase tracking-[0.2em] text-muted">
+            Shaik Mohammad
+          </span>{" "}
+          <span className="mt-1 block font-serif text-2xl tracking-tight">Abdullah</span>
         </Link>
         <ul className="hidden items-center gap-7 lg:flex">
           {navLinks.map((link) => {
