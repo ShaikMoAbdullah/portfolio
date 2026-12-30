@@ -83,7 +83,7 @@ export function WorkGrid() {
 
         <Story
           org={umrain.org}
-          title="DIY Umrah"
+          title={umrain.name}
           summary={umrain.summary}
           metric={umrain.metric}
           href={`/work/${umrain.slug}`}
