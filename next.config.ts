@@ -7,8 +7,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/work/llm-evaluation", destination: "/work/partner-programs", permanent: true },
-      { source: "/work/mahavistaar", destination: "/work/partner-programs", permanent: true },
+      { source: "/work/llm-evaluation", destination: "/#work", permanent: false },
+      { source: "/work/mahavistaar", destination: "/#work", permanent: false },
+      { source: "/work/partner-programs", destination: "/#work", permanent: false },
+      { source: "/work/platform-by-karya", destination: "/#work", permanent: false },
       { source: "/work/task-lifecycle", destination: "/work/task-preview", permanent: true },
     ];
   },

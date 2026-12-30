@@ -40,7 +40,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
           <Block label="Context">
             <p>{study.context}</p>
           </Block>
-          <Block label="What I did">
+          <Block label="The work">
             <ul className="space-y-3">
               {study.did.map((point) => (
                 <li key={point} className="text-muted">
@@ -108,7 +108,7 @@ export function CaseStudyView({ study }: { study: CaseStudy }) {
 
       <div className="mx-auto mt-20 max-w-6xl border-t border-edge pt-10">
         <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">More work</p>
-        <ul className="mt-6 grid gap-4 md:grid-cols-3">
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
           {others.map((item) => (
             <li key={item.slug}>
               <Link

@@ -1,107 +1,115 @@
-"use client";
-
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import type { MouseEvent } from "react";
-import { caseStudies, type CaseStudy } from "@/data/site";
+import type { ReactNode } from "react";
+import { getCaseStudy, kroger } from "@/data/site";
+import { QueryToolDemo } from "./demos/QueryToolDemo";
+import { TaskPreviewDemo } from "./demos/TaskPreviewDemo";
 import { SectionHeading } from "./SectionHeading";
 
-function spot(event: MouseEvent<HTMLElement>) {
-  const rect = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty("--spot-x", `${event.clientX - rect.left}px`);
-  event.currentTarget.style.setProperty("--spot-y", `${event.clientY - rect.top}px`);
-}
+type StoryProps = {
+  org: string;
+  title: string;
+  summary: string;
+  metric?: { value: string; label: string };
+  href?: string;
+  /** Puts the visual on the left on wide screens. */
+  flip?: boolean;
+  children: ReactNode;
+};
 
-function Card({ study }: { study: CaseStudy }) {
-  const wide = Boolean(study.featured || study.founder);
-
+function Story({ org, title, summary, metric, href, flip, children }: StoryProps) {
   return (
-    <article
-      onMouseMove={spot}
-      className={`group relative overflow-hidden rounded-3xl border p-6 md:p-8 ${
-        wide ? "md:col-span-2" : ""
-      } ${
-        study.founder
-          ? "border-foreground bg-foreground text-page"
-          : "border-edge bg-surface"
-      }`}
-    >
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{
-          background:
-            "radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 0%), color-mix(in oklab, var(--accent-strong) 18%, transparent), transparent 45%)",
-        }}
-      />
-      <Link
-        href={`/work/${study.slug}`}
-        className="absolute inset-0 z-10 rounded-3xl"
-        aria-label={`${study.name}. ${study.summary}`}
-      />
-      <div
-        className={`pointer-events-none relative grid gap-8 ${
-          wide ? "md:grid-cols-[1.4fr_0.7fr] md:items-end" : ""
-        }`}
-      >
-        <div>
-          <p className={`text-[0.68rem] font-semibold uppercase tracking-[0.18em] ${study.founder ? "opacity-70" : "text-muted"}`}>
-            {study.org}
-            {study.featured ? " · Featured" : ""}
+    <article className="grid items-center gap-8 border-t border-edge py-12 lg:grid-cols-2 lg:gap-16 lg:py-16">
+      <div className={flip ? "lg:order-2" : ""}>
+        <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">{org}</p>
+        <h3 className="mt-3 font-serif text-4xl leading-[1.08] tracking-tight md:text-5xl">{title}</h3>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-muted">{summary}</p>
+        {metric && (
+          <p className="mt-6 text-metric">
+            <span className="block font-serif text-6xl tracking-tight">{metric.value}</span>
+            <span className="mt-1 block text-sm text-muted">{metric.label}</span>
           </p>
-          <h3
-            className={`mt-3 font-serif tracking-tight ${
-              wide ? "text-4xl md:text-5xl" : "text-3xl"
-            } ${study.founder ? "italic" : ""}`}
+        )}
+        {href && (
+          <Link
+            href={href}
+            className="group mt-6 inline-flex items-center gap-1 text-sm font-medium underline decoration-edge underline-offset-4 hover:decoration-current"
           >
-            {study.founder ? "I shut it down." : study.name}
-          </h3>
-          <p className={`mt-4 max-w-xl text-sm leading-relaxed ${study.founder ? "opacity-80" : "text-muted"}`}>
-            {study.summary}
-          </p>
-          <p className="mt-6 inline-flex items-center gap-1 text-sm">
-            Read the story
+            Read the story<span className="sr-only">: {title}</span>
             <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </p>
-        </div>
-        <p className={study.founder ? "" : "text-metric"}>
-          <span className="block font-serif text-5xl tracking-tight">{study.metric.value}</span>
-          <span className={`mt-1 block text-sm ${study.founder ? "opacity-70" : "text-muted"}`}>
-            {study.metric.label}
-          </span>
-        </p>
+          </Link>
+        )}
       </div>
-      {study.liveUrl && (
-        <a
-          href={study.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`relative z-20 mt-6 inline-flex text-xs uppercase tracking-[0.16em] underline decoration-transparent underline-offset-4 hover:decoration-current ${
-            study.founder ? "opacity-80" : "text-muted"
-          }`}
-        >
-          {study.liveUrl.replace("https://", "")}
-        </a>
-      )}
+      <div className="min-w-0">{children}</div>
     </article>
   );
 }
 
 export function WorkGrid() {
+  const release = getCaseStudy("task-preview")!;
+  const access = getCaseStudy("access-and-queries")!;
+  const umrain = getCaseStudy("umrain")!;
+
   return (
-    <section id="work" className="scroll-mt-24 px-6 py-20 md:py-28" aria-labelledby="work-heading">
+    <section id="work" className="scroll-mt-24 px-6 pb-8 pt-20 md:pt-28" aria-labelledby="work-heading">
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           index="01 — Work"
           id="work-heading"
-          title="Systems I shipped."
-          lede="Open a story. Each one is the problem, the engineering call, and the result."
+          title="Shipped systems."
+          className="mb-12"
         />
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
-          {caseStudies.map((study) => (
-            <Card key={study.slug} study={study} />
-          ))}
-        </div>
+
+        <Story
+          org={release.org}
+          title={release.name}
+          summary={release.summary}
+          metric={release.metric}
+          href={`/work/${release.slug}`}
+        >
+          <TaskPreviewDemo />
+        </Story>
+
+        <Story
+          org={access.org}
+          title={access.name}
+          summary={access.summary}
+          metric={access.metric}
+          href={`/work/${access.slug}`}
+          flip
+        >
+          <QueryToolDemo />
+        </Story>
+
+        <Story
+          org={umrain.org}
+          title={umrain.name}
+          summary={umrain.summary}
+          metric={umrain.metric}
+          href={`/work/${umrain.slug}`}
+        >
+          <div className="rounded-2xl border border-edge bg-page p-5 md:p-6">
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              Built solo
+            </p>
+            <ul className="mt-3 divide-y divide-edge text-base leading-relaxed text-foreground">
+              <li className="py-3">A fast site on Cloudflare Workers.</li>
+              <li className="py-3">An edge API that captures leads and filters bots.</li>
+              <li className="py-3">A personalised itinerary and itemised quote for each request.</li>
+            </ul>
+          </div>
+        </Story>
+
+        <Story org={kroger.org} title={kroger.name} summary={kroger.summary} flip>
+          <dl className="grid gap-4 sm:grid-cols-2">
+            {kroger.results.map((result) => (
+              <div key={result.label} className="flex flex-col rounded-3xl border border-edge bg-surface p-8">
+                <dt className="order-2 mt-2 text-sm text-muted">{result.label}</dt>
+                <dd className="font-serif text-7xl tracking-tight text-metric">{result.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Story>
       </div>
     </section>
   );

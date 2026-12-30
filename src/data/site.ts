@@ -10,12 +10,33 @@ export const profile = {
   resume: "/Shaik_Mohammad_Abdullah_Resume.pdf",
 };
 
-// Hero shows outcomes at scale. Route counts and check counts live in the case studies.
-export const heroMetrics = [
-  { target: 65, suffix: "M+", label: "Tasks on the platform", context: "Data-collection platform, 6 countries" },
-  { target: 70, suffix: "+", label: "Languages supported", context: "Shared component library, one system" },
-  { target: 90, prefix: "~", suffix: "%", label: "Fewer pre-launch issues", context: "Staged release and health checks" },
+// Program and platform scale at Karya. Engineering figures live in the case studies.
+export const scaleStats = [
+  { value: "65M+", label: "Tasks on the platform" },
+  { value: "70+", label: "Languages, across 6 countries" },
+  { value: "60,000", label: "Workers on speech programs, $2M paid in wages" },
+  { value: "150K+", label: "Human evaluations" },
 ] as const;
+
+export const programs = [
+  "A 100,000-hour speech program across 22 languages.",
+  "A 6,000-hour speech program with Google and IISc: 24K+ speakers in 30 districts.",
+  "Evaluations of 23,000+ real-world queries for Microsoft and 10,000 queries for Anthropic.",
+] as const;
+
+export const about =
+  "Based in Bengaluru and currently at Karya, on a data-collection platform used in six countries. Earlier work spans grocery, HR, and consumer SaaS at ZopSmart, and a property marketplace at MountBlue. Umrain, an Umrah planning product, was built solo.";
+
+export const kroger = {
+  org: "ZopSmart",
+  name: "Category discovery for Kroger",
+  summary:
+    "Homepage and category-discovery flows on the 2nd-largest US grocery e-commerce SaaS.",
+  results: [
+    { value: "3×", label: "Click-through" },
+    { value: "+12%", label: "Product sales" },
+  ],
+} as const;
 
 export const partners = [
   "Google",
@@ -79,8 +100,8 @@ export const caseStudies: CaseStudy[] = [
       "Access provisioning went from hours to seconds. Non-engineers pull live data without engineering support.",
     scale: [
       { value: "100+", label: "API routes behind one permission model" },
-      { value: "TODO", label: "Permission checks per day at peak" },
-      { value: "TODO", label: "p95 latency of an access check" },
+      { value: "TBC", label: "Permission checks per day at peak (yet to be confirmed)" },
+      { value: "TBC", label: "p95 latency of an access check (yet to be confirmed)" },
     ],
     stack: ["TypeScript", "React", "Koa", "PostgreSQL", "Permit.io"],
     liveUrl: "https://karya.in",
@@ -112,71 +133,10 @@ export const caseStudies: CaseStudy[] = [
     scale: [
       { value: "~90%", label: "Fewer pre-launch issues" },
       { value: "7", label: "Automated health rules, each linked to the screen that fixes it" },
-      { value: "TODO", label: "Items promoted per release at peak" },
+      { value: "TBC", label: "Items promoted per release at peak (yet to be confirmed)" },
     ],
     stack: ["TypeScript", "React", "PostgreSQL", "Jest"],
     demo: "preview",
-  },
-  {
-    slug: "platform-by-karya",
-    name: "Data-collection platform",
-    org: "Karya",
-    metric: { value: "65M+", label: "Tasks on the platform" },
-    summary:
-      "A shared TypeScript component library, so a new data-collection program is configuration, not a new build. 70+ languages, 6 countries.",
-    problem:
-      "Each new data-collection program needed a new build, which made every partner request an engineering project.",
-    context:
-      "The platform serves operations teams and workers across six countries, including people on low-bandwidth phones and low-literacy users.",
-    did: [
-      "Built 30+ components (audio transcription, image annotation, fill-in-the-blanks, and others) in a shared TypeScript core used by the web portal and the Android app.",
-      "Programs are assembled from configuration, including interfaces for low-bandwidth and low-literacy users.",
-      "Shipped automated worker notifications with deep links, including feedback on rejected work, and persisted worker preferences and draft state.",
-      "Added a CI rule that requires staging before main, and set up the platform's documentation site.",
-    ],
-    decision:
-      "Build a shared component set, so operations assemble a new program without a new build.",
-    call:
-      "A shared component set takes longer to design, and it limits a program to what the components can express. That constraint is why one system runs in six countries.",
-    result: "65M+ tasks, 70+ languages, and 6 countries.",
-    scale: [
-      { value: "65M+", label: "Tasks on one platform" },
-      { value: "6", label: "Countries, served by one shared component set" },
-      { value: "TODO", label: "Peak concurrent workers" },
-    ],
-    stack: ["TypeScript", "React", "Node.js", "PostgreSQL"],
-    liveUrl: "https://platform.karya.in",
-  },
-  {
-    slug: "partner-programs",
-    name: "Research and government data programs",
-    org: "Karya",
-    metric: { value: "150K+", label: "Human evaluations" },
-    summary:
-      "Speech, language, and evaluation programs for research and government partners, all run on one platform.",
-    problem:
-      "Partners needed large-scale speech collection and human evaluation of AI output across many languages.",
-    context:
-      "Each program needed its own pipeline, rubric, or language set, then a deployment operations could run.",
-    did: [
-      "Co-designed and deployed data pipelines with Google, IISc, Microsoft, and Anthropic.",
-      "A 100,000-hour speech program across 22 languages, with 60,000 workers and $2M in wages paid out.",
-      "A 6,000-hour speech program with Google and IISc: 24K+ speakers across 30 districts.",
-      "A human evaluation of 23,000+ real-world queries for Microsoft, with 150,000+ human evaluations, and a 10,000-query evaluation for Anthropic.",
-      "Scoped language support with a state government, so farmers could use public apps in four languages.",
-    ],
-    decision:
-      "Run each program on the shared platform, and scope language support with the people who run it.",
-    call:
-      "A shared platform limits a partner to what the components can express. That is what let one system serve six countries and the languages the government apps were missing.",
-    result:
-      "Programs shipped on one platform, with four languages scoped for state apps.",
-    scale: [
-      { value: "150K+", label: "Human evaluations delivered" },
-      { value: "60,000", label: "Workers across the speech programs" },
-      { value: "22", label: "Languages in the 100,000-hour program" },
-    ],
-    stack: ["TypeScript", "PostgreSQL", "React"],
   },
   {
     slug: "umrain",
@@ -185,23 +145,23 @@ export const caseStudies: CaseStudy[] = [
     founder: true,
     metric: { value: "$43K", label: "Revenue, bootstrapped" },
     summary:
-      "A self-serve way to plan and book Umrah without an agent. I shut it down when the license, not the product, was the wall.",
+      "A self-serve way to plan and book Umrah without an agent. Built and run solo, from the first page to paying customers.",
     problem:
       "Pilgrims planning Umrah were dependent on agents for a trip they could have specified themselves: preferences, budget, and dates.",
     context:
-      "I solo-founded it alongside a full-time role and owned the site, pricing, vendors, operations, and support. It ran from 2023 to 2025.",
+      "Solo-founded and bootstrapped, covering the site, pricing, vendors, operations, and support from 2024 to 2026.",
     did: [
       "Solo-built and deployed the site on Cloudflare Workers: prerendered React, TypeScript, and Tailwind, plus an edge API for lead capture (validation, same-origin checks, bot filtering, KV storage, webhook).",
-      "Vitest tests and GitHub Actions CI on the site.",
-      "Turned each quote request into a personalized home-to-home itinerary, written by hand, with an itemised quote before booking.",
+      "Turned each quote request into a personalized home-to-home itinerary, with an itemised quote before booking.",
       "Drove $43K revenue over the period.",
     ],
     decision:
-      "Show the full price in writing before anyone books, and build the itinerary by hand from the quote.",
+      "Show the full price in writing before anyone books, with an itinerary built around each request.",
     call:
-      "Stopped in 2025. Operations could not scale past IATA certification and Saudi Arabia travel regulations. The product worked. The operating license did not.",
-    result: "$43K revenue. Shut down in 2025 on certification and regulation, not on demand.",
-    stack: ["React", "TypeScript", "Cloudflare Workers", "Vitest"],
+      "A quote for each request takes more work than instant checkout, and it lets pilgrims see what they are paying for.",
+    result:
+      "$43K in revenue, bootstrapped. Wound down in 2026: live flight and hotel inventory required heavy global distribution system (GDS) fees that were not viable without funding, alongside IATA certification and Saudi Arabia travel regulations.",
+    stack: ["React", "TypeScript", "Cloudflare Workers"],
     liveUrl: "https://umrain.in",
   },
 ];
@@ -209,41 +169,6 @@ export const caseStudies: CaseStudy[] = [
 export function getCaseStudy(slug: string) {
   return caseStudies.find((study) => study.slug === slug);
 }
-
-export type Principle = {
-  id: string;
-  label: string;
-  title: string;
-  body: string;
-  proof: string;
-  demo?: DemoKind;
-};
-
-export const principles: Principle[] = [
-  {
-    id: "decide",
-    label: "Decide",
-    title: "Write the rule down, then enforce it in code.",
-    body: "I write the spec first: user stories, acceptance criteria, and non-goals. The key rule, that nothing is paid before approval, lives in a database transaction, not in a setting someone can change by mistake.",
-    proof: "Pre-launch issues fell by close to 90%.",
-    demo: "preview",
-  },
-  {
-    id: "ship",
-    label: "Ship",
-    title: "Make the product configurable, not a new build each time.",
-    body: "A shared TypeScript component library lets a new program be assembled from configuration. Access follows the same idea: Permit.io with RBAC and ReBAC across 100+ API routes, managed from a screen.",
-    proof: "Access provisioning went from hours to seconds.",
-  },
-  {
-    id: "measure",
-    label: "Measure",
-    title: "Put the check on the screen that fixes the problem.",
-    body: "Each automated health check opens the screen where the problem can be fixed, so the person who finds an issue can resolve it without an engineer.",
-    proof: "7 checks, each with a fix.",
-    demo: "health",
-  },
-];
 
 export type Role = {
   company: string;
@@ -278,16 +203,16 @@ export const experiences: Role[] = [
   {
     company: "Umrain",
     url: "https://umrain.in",
-    role: "Founder (alongside full-time role)",
-    period: "2023 – 2025",
+    role: "Solo founder",
+    period: "2024 – 2026",
     location: "Bengaluru",
     founder: true,
     summary:
-      "Bootstrapped Umrah planning product, built and run alongside a full-time role. $43K revenue. Stopped in 2025.",
+      "Bootstrapped Umrah planning product. $43K revenue.",
     highlights: [
-      "Solo-built and deployed the site on Cloudflare Workers: prerendered React, TypeScript, and Tailwind, plus an edge API for lead capture, with Vitest and GitHub Actions CI.",
-      "Turned quote requests into personalized home-to-home itineraries, written by hand, with an itemised quote before booking.",
-      "Stopped because operations could not scale past IATA certification and Saudi Arabia travel regulations.",
+      "Solo-built and deployed the site on Cloudflare Workers: prerendered React, TypeScript, and Tailwind, plus an edge API for lead capture.",
+      "Turned quote requests into personalized home-to-home itineraries, with an itemised quote before booking.",
+      "Wound down in 2026: GDS fees for live flight and hotel inventory were not viable while bootstrapped, alongside IATA certification and Saudi Arabia travel regulations.",
     ],
   },
   {
@@ -356,7 +281,6 @@ export const skillGroups = [
 export const navLinks = [
   { href: "/#about", id: "about", label: "About" },
   { href: "/#work", id: "work", label: "Work" },
-  { href: "/#approach", id: "approach", label: "Approach" },
   { href: "/#experience", id: "experience", label: "Experience" },
   { href: "/#contact", id: "contact", label: "Contact" },
 ] as const;

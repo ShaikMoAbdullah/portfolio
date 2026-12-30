@@ -25,7 +25,7 @@ npm start
 
 ## Deploy
 
-Deploy to Vercel, Netlify, or any static/hybrid host. Before deploying, make sure `public/Shaik_Mohammad_Abdullah_Resume.pdf` is current, and replace every `TODO` value in the `scale` blocks in `src/data/site.ts`.
+Deploy to Vercel, Netlify, or any static/hybrid host. Before deploying, make sure `public/Shaik_Mohammad_Abdullah_Resume.pdf` is current, and replace every `TBC` value in the `scale` blocks in `src/data/site.ts`.
 
 ## Google Search (SEO)
 

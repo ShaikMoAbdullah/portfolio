@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
+export function TaskPreviewDemo() {
   const [live, setLive] = useState(false);
 
   return (
@@ -60,26 +60,24 @@ export function TaskPreviewDemo({ compact = false }: { compact?: boolean }) {
           : "Reviewers can check it. Nothing is paid until operations approves it."}
       </p>
 
-      {!compact && (
-        <dl className="mt-5 grid gap-4 border-t border-edge pt-4 sm:grid-cols-2">
-          <div>
-            <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-faint">
-              Before
-            </dt>
-            <dd className="mt-1.5 text-sm leading-relaxed text-muted">
-              A test run could pay workers, and issues showed up after the item was already live.
-            </dd>
-          </div>
-          <div>
-            <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-faint">
-              After
-            </dt>
-            <dd className="mt-1.5 text-sm leading-relaxed text-foreground">
-              Pre-launch issues fell by close to 90%. A review operation takes more than 50% less time.
-            </dd>
-          </div>
-        </dl>
-      )}
+      <dl className="mt-5 grid gap-4 border-t border-edge pt-4 sm:grid-cols-2">
+        <div>
+          <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-faint">
+            Before
+          </dt>
+          <dd className="mt-1.5 text-sm leading-relaxed text-muted">
+            A test run could pay workers, and issues showed up after the item was already live.
+          </dd>
+        </div>
+        <div>
+          <dt className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-faint">
+            After
+          </dt>
+          <dd className="mt-1.5 text-sm leading-relaxed text-foreground">
+            Pre-launch issues fell by close to 90%. A review operation takes more than 50% less time.
+          </dd>
+        </div>
+      </dl>
 
       <p className="mt-4 text-xs text-faint">A sketch of the rule. Not a live task.</p>
     </div>
